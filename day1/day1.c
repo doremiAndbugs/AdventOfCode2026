@@ -20,7 +20,7 @@ id_list *find(int n, id_list *l){
 
 }
 
-void bubbleSort(id_list **l){
+void bubbleSortDecreasing(id_list **l){
     id_list *curr=*l;
     id_list *end=NULL;
     id_list *tmp;
@@ -52,8 +52,44 @@ void bubbleSort(id_list **l){
         }
         end=curr;
     }
-    printf("bubbleSOrt\n");
+    printf("decreasing version\n");
 }
+
+void bubbleSortIncreasing(id_list **l){
+    id_list *curr=*l;
+    id_list *end=NULL;
+    id_list *tmp;
+    id_list *prev;
+
+
+    int n1;
+    int n2;
+    while((*l)->next!=end){//if end is juste after the first cell then its sorted
+        prev=NULL;
+        curr=*l;
+        while(curr->next!=end ){ 
+            n1=curr->occ;
+            n2=(curr->next)->occ;
+            if(n1>n2){
+                tmp= curr->next;
+                if(prev==NULL){
+                    *l=tmp;
+                }else{
+                    prev->next=tmp;
+                }
+                curr->next = tmp->next;
+                tmp->next = curr;
+                prev=tmp;
+            }else{
+                prev=curr;
+                curr = curr->next;
+            }    
+        }
+        end=curr;
+    }
+    printf("increasing\n");
+}
+
 
 int main(){
     //step 1 : open the file
@@ -65,7 +101,6 @@ int main(){
         printf("the file is not opened. \n");
         return -1;
     }
-    printf("step1\n");
 
     //step 2a : create the linked list
 
@@ -79,7 +114,6 @@ int main(){
     id_l->occ=-1;
     id_l->next = NULL;    
 
-    printf("step 2\n");
     //step 3 : fill the linked list
 
     int c;
@@ -91,23 +125,12 @@ int main(){
         fclose(f);
         return -1;
     }
-    id_list *tmp = malloc(sizeof(id_list));
-    if(!tmp){
-        printf("memory not allocated");
-        free(current);
-        free(id_l);
-        fclose(f);
-        return -1;
-    }
 
-    printf("err\n");
     while((fscanf(f, "%d", &c))!=EOF){ //this loop will will fill the linked list with all the id's and their occurences
         current = find(c, id_l);
         if((current->id)==c){ //If c is already in the list
             current->occ++;
         }else{
-            tmp->id = c;
-            tmp->occ=1;
             if((current->id)==-1 && (current->occ)==-1){//if the list is empty 
                 current->id = c;
                 current->occ = 1;
@@ -120,14 +143,11 @@ int main(){
             }
         }
     }
-    free(tmp);
     
-    printf("step 3\n");
 
     //step 4 : sorted the linked list in descending order according to the number of occurences of each id
-    bubbleSort(&id_l);
+    bubbleSortDecreasing(&id_l);
 
-    printf("step 4\n");
 
     //setp 5 : multiplication of the first three id
     int res=1;
@@ -139,13 +159,26 @@ int main(){
         i++;
     }
     printf("answer : %d\n", res);
-    while(id_l->next!=NULL){
-        free(id_l);
+
+    //second part of day 1
+    bubbleSortIncreasing(&id_l);
+    res=1;
+    i=0;
+    while(i<3 && id_l->next!=NULL){
+        res=res*(id_l->id);
         id_l = id_l->next;
+        i++;
+    }
+    printf("answer : %d\n", res);
+
+    id_list *tmp;
+    while(id_l->next!=NULL){
+        tmp=id_l->next;
+        free(id_l);
+        id_l = tmp;
     }
     free(id_l);
     fclose(f);
-    printf("step 5\n");
     return 0;
 
 }
