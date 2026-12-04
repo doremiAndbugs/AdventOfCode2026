@@ -1,14 +1,84 @@
 This file will serve as a logBook , so for each challenge i willl do a resume of the difficultes that i had, why I made a certain choice and what i learned
 
-## Day 1
+### Day 1
+
+## Goal 1
 
 What I need to do :
 Find the 3 most commons Id and multiply them togete=her.
 
-How to do it :
+## Plan
+
     - open the file (fopen in read mode)
-    - read all the number whiling putting those number in a "dictionnary" , maybe creating a list of struct with (int id, int occurences)
+    - read all the number whiling putting those number in a "dictionnary" , maybe with a linked list made with struct with (int id, int occurences, struct *next)
         - the couple of (id, occurences) will be implemented as a struct
-        - the "dictionnary" will be a dynamic array of structs
+        - the "dictionnary" will be a linked list
     - sorting the list in descending order accordint to the number of occurences (maybe the bubble sort)
-    - return the first three id
+    - return the first multiplication of the first three id
+
+## Choices
+
+# linked list :
+    - I used a linked list because I don't know in advance how many distincts ids there are, i wanted to do something that works like a dynamic array.
+# bubbleSort
+    - Honestly i didn't know which sort algorithm was better for a linked list, but it was supposed to be easy to write ( it was not...), and since there was "only" 2017 values, i felt that maybe all sort algorithme would made the same time, I might have win only a few microseconds with another algorithm
+
+
+# why i changed the cell and not the value
+    - It was just more lines of code, for each lines where i swap the cells, i would have to change each time the id, the occurences and the next, so to much work for the same thing
+
+## Difficulties
+    
+    -My first malloc node was not initialized , so find read random values in id and next. I fixed it by setting id=-1 and occ=-1 to represent an empty linked list.
+    -Managing the bubble sort with a linked list :
+        - Infinite loop, because i had tmp = curr and curr->next = tmp. The node was pointing on itself.
+        -When the swap involve the first cell, I had to change the head of the list, and not use prev->next (because prev=NULL)
+        - the hardest part was the stopping conditions of the two loops, I knew at some point I had to stop when end and curr meet, but I did not know how to make end move back without being in a double linked list. SO i figured it out that if the end was just after the head of the list , then the list is sorted.
+        - And I was struggling with which condition was in the inner loop and which aw for the external loop.
+        - I also the struggle with when to stop when we sorted one of the cells , that curr was at the "end" but that we still have cells at the wrong position. 
+        - I thought that end==curr was the condition for the external loop, but its always the case at each loop.
+    - problem with freeing the memory , i knew that i had to free for every malloc, but i had problme with double free()
+
+## What I learned
+
+ - malloc does not zero the memory, fields mut be initialized 
+ - tmp = curr does not copy the node, it juste creates a second name for the same node, so when I tried to modify tmp->next it also modified curr->next
+ - a pointer must be saved before its overwritten
+ - Why bubbleSort takes an id_list ** and not an id_list* : because id_list * point on the first cell ,whereas id_list ** points to the variable id_l (that contains the address of id_l). With a simply id_l * the function will only get a copy of th epointer , so it could not change the head of the list. 
+ - printf without \n might not show up on the terminal before a crash.
+
+
+## Goal 2
+Find the 3 least commons Id and multiply them together.
+
+I didn't have difficulties I just re-used the bubbleSort Algorithm but made an increasing version
+
+### Plan
+
+Basically the same , I'll just change the bubbleSort to work in descending order
+
+### Choices (and why)
+### Difficulties
+### What I learned
+
+
+### DAY 1
+
+## Goal 2
+
+find the distance tha tthe robot will take to travel
+
+### Plan
+
+- je creer une liste doublement chainee avec roygbv avec comme tete r
+- je  créer une premier boucle qui lit l'input, tant qu'on arrive pas a eof, cette boucle s'arrete quand on a lut tout l'input
+- pour chaque charactere c dans input lit, tant que je trouve pas c dans la liste j'avance et en meme temps j'increment une valeur qui represente la distance. Donc il faut une deuxieme boucle (interne) qui s'arrette quand c==(element de la liste chainee i) et on passe au suivant.
+
+### Choices (and why)
+### Difficulties
+
+-I spend to many times on uderstanding what I was supposed to do, but After looking on reddit , I saw people explaining it. I thought that roygbv was just an example and not the waypoint order.
+- I did'nt understand which distance I was suppose to count
+-je pensais qu ele fihcier donner etait le chemin et que roygbv le pattern a suivre
+
+### What I learned
