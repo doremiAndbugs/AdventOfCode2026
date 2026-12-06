@@ -2,49 +2,84 @@
 #include <stdlib.h>
 
 typedef struct pattern{
+    struct pattern *head; /* */
     struct pattern *prev;
     char c;
     struct pattern *next;
-}pattern_s
+}pattern_s;
 
+/*I need the char c, the previous node. We'll create a new node 
+and linked it to the previous */
+void insert(char c, pattern_s *prev){
+    pattern_s *new_node = malloc(sizeof(pattern_s));
+    new_node->c = c;
 
-p_s *createPattern(pattern_s *p_s, char c, patterb_s *prev){
-    p_s->c = c;
-    p_s->next = malloc(sizeof(pattern_s));
-    
+    if(prev){
+        prev->next = new_node;
+    }
+    new_node->prev = prev;
+    new_node->next = NULL;
 
-    return p_s;
+}
+
+void freePattern(pattern_s *p){
+    pattern_s *tmp;
+
+    while(p!=NULL){
+        tmp = p->next;
+        free(p);
+        p = tmp;
+    }
 }
 
 
 int main(){
-    File *f = fopen("input", "r");
+    FILE *f = fopen("input", "r");
     if (f==NULL){
         printf("the file is not opened. \n");
         return -1;
     }
 
     pattern_s *p_s = malloc(sizeof(pattern_s));
-    if(!id_l){
+    if(!p_s){
         printf("memory not allocated");
         fclose(f);
         return -1;
     }
 
-    char[6] pattern = ["r", "o", "y", "b", "v"]
-
+    char pattern[6] = {'r','o', 'y','g', 'b', 'v'};
+    pattern_s *prev = p_s;
+    pattern_s *head;
+    printf("%c\n", p_s->c);
     for(int i =0; i<6; i++){
-        pattern_s prev = createPattern(p_s, pattern[i]);
-        p_s->next = 
+        insert(pattern[i],prev);
+        if(i==0){
+            head = prev->next;
+        }
+        prev = prev->next;
+        printf("%d : %c\n", i, prev->c);
+
     }
 
+    prev->next = head;
+    head->prev = prev;
 
+    char c;
+    int distance=0;
+    while((fscanf(f, "%c\n", &c))!=EOF){
+        head = head->next;
+        distance++;
+        while(c!=(head->c)){
+            head=head->next;
+            distance++;
+        }
+    }
 
-
-
-
-
-    return 0
+    printf("length of the programm : %d\n", distance);
+    prev->next = NULL;
+    freePattern(p_s);
+    fclose(f);
+    return 0;
 }
 
 

@@ -70,7 +70,7 @@ find the distance tha tthe robot will take to travel
 
 ### Plan
 
-- je creer une liste doublement chainee avec roygbv avec comme tete r
+- je creer une liste doublement chainee avec roygbv 
 - je  créer une premier boucle qui lit l'input, tant qu'on arrive pas a eof, cette boucle s'arrete quand on a lut tout l'input
 - pour chaque charactere c dans input lit, tant que je trouve pas c dans la liste j'avance et en meme temps j'increment une valeur qui represente la distance. Donc il faut une deuxieme boucle (interne) qui s'arrette quand c==(element de la liste chainee i) et on passe au suivant.
 
