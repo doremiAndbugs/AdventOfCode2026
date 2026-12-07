@@ -62,9 +62,9 @@ Basically the same , I'll just change the bubbleSort to work in descending order
 ### What I learned
 
 
-### DAY 1
+### DAY 2
 
-## Goal 2
+## Goal 1
 
 find the distance tha tthe robot will take to travel
 
@@ -75,10 +75,34 @@ find the distance tha tthe robot will take to travel
 - pour chaque charactere c dans input lit, tant que je trouve pas c dans la liste j'avance et en meme temps j'increment une valeur qui represente la distance. Donc il faut une deuxieme boucle (interne) qui s'arrette quand c==(element de la liste chainee i) et on passe au suivant.
 
 ### Choices (and why)
+
 ### Difficulties
 
 -I spend to many times on uderstanding what I was supposed to do, but After looking on reddit , I saw people explaining it. I thought that roygbv was just an example and not the waypoint order.
 - I did'nt understand which distance I was suppose to count
 -je pensais qu ele fihcier donner etait le chemin et que roygbv le pattern a suivre
+- difficultes avec les parentheses
 
 ### What I learned
+
+
+## Goal 2
+
+## Plan 
+- I made no plan since the problem seemed relatively easy (at first)
+
+## Choices 
+
+- Used an array to count occurences instead of reusign structures from the part 1
+- kept the implementatio simple as the probleme didn't seem to need complex structures
+
+## Difficulties
+
+- Again , I didn't understand the subject, it was my main difficulty.
+- Initially misunderstood what was being asked and spend around an hour or two implementing a solution that worked but did not solve the problem
+
+## What I learned
+
+- I shouldn't skip the planning just becomes it seems simple to solve
+- Visualising the problem on paper can help clarify the logic. I should not skip it too.
+- I should not rush on writing the code, I didn't want to lose time on drawing , but I ended spend more time on correcting my mistaking and trying to understand 
