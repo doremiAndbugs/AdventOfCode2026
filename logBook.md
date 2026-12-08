@@ -106,3 +106,25 @@ find the distance tha tthe robot will take to travel
 - I shouldn't skip the planning just becomes it seems simple to solve
 - Visualising the problem on paper can help clarify the logic. I should not skip it too.
 - I should not rush on writing the code, I didn't want to lose time on drawing , but I ended spend more time on correcting my mistaking and trying to understand 
+
+
+### Day 3
+
+## Part 1
+
+# Goal
+
+Analyze your map of all the trees in the area. How many squares does the map contain?
+
+# Plan
+
+- Browse the input, and for each tree t at a position named x :
+    - we check if there is another tree on the same line, we record the distance between t and t'. Their positions are recorded as y and y'
+    - we look at the lines l below (using a loop), we check if there are trees at positions (l,y) if there is, we check if there is a tree at position (l,y'), if not we go to the next line.
+    - If we find a tree, we increment the counter, if not, we look at the following rows until we have traversed them all, then move on to the next tree.
+
+# Difficulties
+
+# Choices (and why)
+
+# What I learned
