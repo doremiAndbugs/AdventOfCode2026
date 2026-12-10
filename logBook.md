@@ -123,8 +123,35 @@ Analyze your map of all the trees in the area. How many squares does the map con
     - we look at the lines l below (using a loop), we check if there are trees at positions (l,y) if there is, we check if there is a tree at position (l,y'), if not we go to the next line.
     - If we find a tree, we increment the counter, if not, we look at the following rows until we have traversed them all, then move on to the next tree.
 
+- I should use fgets to read one lign at a time
+- Maybe using a list is better, charging the input in a list of list.
+
 # Difficulties
+- Bug at the first tree because of a continue in a while
+- Forget that i was supposed to find square , i was trying to find all the rectangles
 
 # Choices (and why)
+- Use of a list is much more easier than using fgets and fseek 
+
 
 # What I learned
+
+- Continue should be used in a for
+
+## Part 2
+
+# Goal
+Your job is once again to count squares, but now, you'll need to include squares at any rotation.
+
+# Plan
+
+- So I'll begin the same way as before, but I won't only search in the same lign but also in other lign. I'll search for the tree A (x1,y1), If I find another tree, that we'll name B(x2,y2), I'll keep the distance between them dx= b_x-a_x and dy = b_y-a_y.
+- Then to find the third and fourth corner , we'll use dx and dy, if there is a tree on (b_x-dy, b_y+dx) and on (a_x-dy, a_y+dx) then we have a square.
+
+# Difficulties
+- How to find the rotation to find the position of the other tree that will male a square
+
+# Choices (and why) 
+
+# What I learned
+- How to find the position to find a square
