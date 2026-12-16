@@ -155,3 +155,189 @@ Your job is once again to count squares, but now, you'll need to include squares
 
 # What I learned
 - How to find the position to find a square
+
+
+### Day 4
+
+## Part 1
+
+# Goal 
+Figure out the fewest number of instructions required to reprint each barcode in the list. What is the total number of required instructions?
+
+# Plan
+- Read line by line 
+- for each line if there is no instructions , we can just use "r" , for example ??? will be "rrr".
+    if the code is not empty, we will try to find which length is ok, for example let's try with r?vo?go
+        position | 0 | 1 | 2 | 3 | 4 | 5 | 6 |
+        letter   | r | ? | v | o | ? | g | o |
+        for length : 
+            1 -> letter[0]!=letter[2] so can not be a length 1 instructions
+            2 -> letter[0]!=letter[2] so can not be a length 2 instructions
+            3 -> letter[0]!=letter[3] so can not be a length 3 instructions
+            4 -> letter[2]!=letter[6] so can not be a length 4 instructions
+            5 -> letter[0]!=letter[5] so can not be a length 5 instructions
+            6 -> letter[0]!=letter[6] so can not be a length 6 instructions
+        So it should be a length 7 instructions , for example , rrvoogo
+
+# Difficulties
+# Choices ( And why)
+# What I learned
+
+## Part 2
+
+# Goal 
+# Plan
+# Difficulties
+# Choices ( And why)
+# What I learned
+
+### Day 5
+
+## Part 1
+
+# Goal 
+# Plan
+# Difficulties
+# Choices ( And why)
+# What I learned
+
+## Part 2
+
+# Goal 
+# Plan
+# Difficulties
+# Choices ( And why)
+# What I learned
+
+### Day 6
+
+## Part 1
+
+# Goal 
+# Plan
+# Difficulties
+# Choices ( And why)
+# What I learned
+
+## Part 2
+
+# Goal 
+# Plan
+# Difficulties
+# Choices ( And why)
+# What I learned
+
+
+### Day 7
+
+## Part 1
+
+# Goal 
+# Plan
+# Difficulties
+# Choices ( And why)
+# What I learned
+
+## Part 2
+
+# Goal 
+# Plan
+# Difficulties
+# Choices ( And why)
+# What I learned
+
+
+### Day 8
+
+## Part 1
+
+# Goal 
+# Plan
+# Difficulties
+# Choices ( And why)
+# What I learned
+
+## Part 2
+
+# Goal 
+# Plan
+# Difficulties
+# Choices ( And why)
+# What I learned
+
+
+### Day 9
+
+## Part 1
+
+# Goal 
+# Plan
+# Difficulties
+# Choices ( And why)
+# What I learned
+
+## Part 2
+
+# Goal 
+# Plan
+# Difficulties
+# Choices ( And why)
+# What I learned
+
+
+### Day 10
+
+## Part 1
+
+# Goal 
+# Plan
+# Difficulties
+# Choices ( And why)
+# What I learned
+
+## Part 2
+
+# Goal 
+# Plan
+# Difficulties
+# Choices ( And why)
+# What I learned
+
+
+### Day 11
+
+## Part 1
+
+# Goal 
+# Plan
+# Difficulties
+# Choices ( And why)
+# What I learned
+
+## Part 2
+
+# Goal 
+# Plan
+# Difficulties
+# Choices ( And why)
+# What I learned
+
+
+### Day 12
+
+## Part 1
+
+# Goal 
+# Plan
+# Difficulties
+# Choices ( And why)
+# What I learned
+
+## Part 2
+
+# Goal 
+# Plan
+# Difficulties
+# Choices ( And why)
+# What I learned
+
