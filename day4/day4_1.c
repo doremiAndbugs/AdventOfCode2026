@@ -13,7 +13,7 @@ int length(char input[MAX], int max){
 
 int main(){
 
-    FILE *f = fopen("input", "r");
+    FILE *f = fopen("example", "r");
     if(!f){
         printf("the file is not open. \n");
         return -1;
