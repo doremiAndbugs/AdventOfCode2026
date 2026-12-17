@@ -179,17 +179,39 @@ Figure out the fewest number of instructions required to reprint each barcode in
             6 -> letter[0]!=letter[6] so can not be a length 6 instructions
         So it should be a length 7 instructions , for example , rrvoogo
 
+
 # Difficulties
+- A bit confusing to managed nested loops 
+
 # Choices ( And why)
 # What I learned
 
 ## Part 2
 
-# Goal 
+# Goal
+What is the fewest number of instructions required to reprint the single giant barcode?
+
 # Plan
+
+- First, I'll make a tmp file to join all the lignes of the input, 
+- Then I comptue the total length
+- I store all the characters in an array
+- I try each instruction length l, starting from l = (the size of the first given characters), and check wether the pattern can repeat every l characters. All known letters at the same position in the pattern mut be identical , and ? matches any characters.
+- Example : rro???g?g?????r???????g???yy?v?o???vb?g???y??v?or????r?o????????r??v?r 
+we'll take the first set of given characters, which is rro, so we start at each 3 characters , l =3
+    - l = 3 , so position 6 should be r but it's g
+    - l = 4, so position 6 should be o but it's g
+    - l = 5 , position 6 should be r, but it's g
+    - ....
+    - l = 16is the first length with no conflict , so the answer is 16. Since I test length in increasing order , the anwer that I have found si the smallest instructions I can have , so I can stop here.
+
 # Difficulties
+- I had no ideas how to solve this at the beginning. 
+
+
 # Choices ( And why)
 # What I learned
+- It was a bit easier , I didn't felt like I learned something new or had to use something new.
 
 ### Day 5
 
